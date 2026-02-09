@@ -1,4 +1,260 @@
+:root {
+  /* Farben aus deinem Bild abgeleitet */
+  --neon-pink: #ff6ec7;
+  --neon-cyan: #6be4ff;
+  --deep-space: #0b0f1a;
+
+  --glass-bg: rgba(15, 18, 35, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --text-main: rgba(245, 245, 255, 0.92);
+}
 
 body {
-  background-color: rebeccapurple;
-};
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text-main);
+
+  background-image:
+    url("./assets/home_bg.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+header {
+  padding: 20px 28px;
+
+}
+
+nav {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+
+}
+
+/* Base Button */
+nav button {
+  padding: 10px 18px;
+  border-radius: 999px;
+  color: var(--neon-pink);
+
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+
+  cursor: pointer;
+  font-size: 1rem;
+  letter-spacing: 0.4px;
+
+  backdrop-filter: blur(12px);
+  transition: all 0.25s ease;
+}
+
+/* Hover = Neon Touch */
+nav button:hover {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 18px rgba(255, 110, 199, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Active Tab */
+nav button.active {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 22px rgba(107, 228, 255, 0.6);
+}
+
+
+.highlight-noodles {
+  background: linear-gradient(90deg, #ff6ec7, #ffd36e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.highlight-broth {
+  background: linear-gradient(90deg, #6be4ff, #9d7bff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.highlight-cozy {
+  background: linear-gradient(90deg, #ff9a6b, #ff6ec7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.highlight-noodles,
+.highlight-broth,
+.highlight-cozy {
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+h1 {
+  display: inline-block;
+  margin-top: 50px;
+  margin-left: 100px;
+  margin-bottom: 0;
+
+  font-size: 4rem;
+  letter-spacing: 2px;
+
+  background: linear-gradient(75deg, #ff6ec7, #4b81be);
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+#content {
+
+}
+
+.home-hero {
+  font-size: 5rem;
+  font-weight: 700;
+  margin-top: 100px;
+  position: relative;
+  min-height: 600px;
+}
+
+
+.home-hero p {
+  position: absolute;
+
+  /* deine Wunschposition */
+  left: 50vh;
+  bottom: 10vh;
+
+
+  line-height: 1.6;
+  max-width: 700px;
+  font-size: 3rem;
+}
+
+
+
+/* =========================
+   MENU WRAPPER
+   ========================= */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+
+/* =========================
+   MENU SECTION (CARD)
+   Image + text are treated as one centered unit
+   ========================= */
+
+.menu-section {
+  display: grid;
+
+  /* Image column + text column (bounded width) */
+  grid-template-columns: 260px minmax(0, 420px);
+  gap: 18px;
+  align-items: center;
+
+  /* Make the card fit its content and stay centered */
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+
+  padding: 18px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 18, 35, 0.45);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+}
+
+
+/* =========================
+   REVERSED LAYOUT
+   Image on the right, text on the left
+   ========================= */
+
+.menu-section.reverse {
+  grid-template-columns: minmax(0, 420px) 260px;
+}
+
+.menu-section.reverse .menu-media {
+  order: 2;
+}
+
+.menu-section.reverse .menu-content {
+  order: 1;
+  justify-self: end;
+}
+
+
+/* =========================
+   IMAGE
+   ========================= */
+
+.menu-media img {
+  width: 240px;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+}
+
+
+/* =========================
+   TEXT CONTENT
+   ========================= */
+
+.menu-content {
+  max-width: none; /* width is controlled by the grid */
+}
+
+.menu-title {
+  margin: 0 0 10px;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+/* Gradient title text */
+.menu-title-gradient {
+  display: inline-block;
+  background: linear-gradient(75deg, #ff6ec7, #4b81be);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+/* =========================
+   MENU LIST
+   ========================= */
+
+.menu-list {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.7;
+}
+
+
+/* Optional: better bullet alignment when text is right-aligned */
+.menu-section.reverse .menu-list {
+  list-style-position: inside;
+}
+
+
+.about {
+  position: absolute;
+  left: 20vh;
+  top: 10vh;
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.about p {
+  margin-bottom: 1em;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
